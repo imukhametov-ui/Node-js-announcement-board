@@ -1,0 +1,28 @@
+{
+  "name": "node-js-announcement-board",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node app.js",
+    "studio": "npx prisma studio"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imukhametov-ui/Node-js-announcement-board.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/imukhametov-ui/Node-js-announcement-board/issues"
+  },
+  "homepage": "https://github.com/imukhametov-ui/Node-js-announcement-board#readme",
+  "dependencies": {
+    "@prisma/client": "^7.8.0",
+    "ejs": "^5.0.2",
+    "express": "^5.2.1",
+    "prisma": "^7.8.0"
+  }
+}
