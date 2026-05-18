@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Дошка оголошень</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Дошка оголошень</h1>
+
+    <div class="top-bar">
+      <form action="/" method="GET" class="search-form">
+        <input
+          type="text"
+          name="search"
+          placeholder="Шукати оголошення..."
+          value="<%= search || '' %>"
+        >
+
+        <select name="sort">
+          <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>
+            Новіші спочатку
+          </option>
+          <option value="oldest" <%= sort === 'oldest' ? 'selected' : '' %>>
+            Старіші спочатку
+          </option>
+        </select>
+
+        <button type="submit" class="button">Знайти</button>
+      </form>
+
+      <a href="/announcements" class="button">Додати оголошення</a>
+    </div>
+
+    <% if (announcements.length === 0) { %>
+      <p class="empty">Оголошень не знайдено</p>
+    <% } %>
+
+    <div class="cards">
+      <% announcements.forEach(item => { %>
+        <div class="card">
+          <div class="badge">
+            <% if (item.category === 'sale') { %>📦 Продаж<% } %>
+            <% if (item.category === 'service') { %>🔧 Послуги<% } %>
+            <% if (item.category === 'job') { %>💼 Робота<% } %>
+            <% if (item.category === 'other') { %>📌 Інше<% } %>
+          </div>
+
+          <h2><%= item.title %></h2>
+
+          <p>
+            <%= item.description.length > 100
+              ? item.description.substring(0, 100) + '...'
+              : item.description
+            %>
+          </p>
+
+          <p class="price"><%= item.price %> грн</p>
+
+          <p class="date">
+            Опубліковано: <%= item.createdAt.toLocaleDateString('uk-UA') %>
+          </p>
+
+          <a href="/announcements/<%= item.id %>" class="details-link">
+            Детальніше
+          </a>
+        </div>
+      <% }) %>
+    </div>
+
+    <% if (totalPages > 1) { %>
+      <div class="pagination">
+        <% if (currentPage > 1) { %>
+          <a href="/?page=<%= currentPage - 1 %>&search=<%= search %>&sort=<%= sort %>">
+            Попередня
+          </a>
+        <% } else { %>
+          <span class="disabled">Попередня</span>
+        <% } %>
+
+        <% for (let i = 1; i <= totalPages; i++) { %>
+          <a
+            class="<%= i === currentPage ? 'active' : '' %>"
+            href="/?page=<%= i %>&search=<%= search %>&sort=<%= sort %>"
+          >
+            <%= i %>
+          </a>
+        <% } %>
+
+        <% if (currentPage < totalPages) { %>
+          <a href="/?page=<%= currentPage + 1 %>&search=<%= search %>&sort=<%= sort %>">
+            Наступна
+          </a>
+        <% } else { %>
+          <span class="disabled">Наступна</span>
+        <% } %>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>

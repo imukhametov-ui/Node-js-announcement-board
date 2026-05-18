@@ -1,0 +1,185 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  background: black;
+  color: white;
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+
+.cards {
+  display: grid;
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.price {
+  font-weight: bold;
+  color: green;
+}
+.form {
+  background: white;
+  padding: 24px;
+  border-radius: 10px;
+  display: grid;
+  gap: 12px;
+}
+
+.form input,
+.form textarea,
+.form select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.radio-group {
+  display: grid;
+  gap: 8px;
+}
+
+.errors {
+  background: #ffe5e5;
+  color: #b00020;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.secondary {
+  background: #777;
+}
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: black;
+}
+
+.details-card {
+  background: white;
+  padding: 24px;
+  border-radius: 10px;
+}
+
+.category {
+  font-weight: bold;
+}
+
+.date {
+  color: #666;
+}
+
+.delete-button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #b00020;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.search-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-form input,
+.search-form select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  background: #eef2ff;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.details-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #111;
+  font-weight: bold;
+}
+
+.empty {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.pagination {
+  margin-top: 24px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pagination a,
+.pagination span {
+  padding: 8px 12px;
+  background: white;
+  border-radius: 6px;
+  text-decoration: none;
+  color: black;
+}
+
+.pagination .active {
+  background: black;
+  color: white;
+}
+
+.pagination .disabled {
+  color: #999;
+}
+
+@media (max-width: 600px) {
+  .top-bar,
+  .search-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .button {
+    text-align: center;
+  }
+}

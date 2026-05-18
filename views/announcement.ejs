@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title><%= announcement.title %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-link">← Назад на головну</a>
+
+    <div class="details-card">
+      <p class="category">Категорія: <%= announcement.category %></p>
+
+      <h1><%= announcement.title %></h1>
+
+      <p class="price">
+        Ціна: <%= announcement.price %> грн
+      </p>
+
+      <p class="date">
+        Опубліковано: <%= announcement.createdAt.toLocaleDateString('uk-UA') %>
+      </p>
+
+      <h2>Опис</h2>
+      <p><%= announcement.description %></p>
+
+      <h2>Контакти:</h2>
+      <p><%= announcement.contactInfo %></p>
+
+  <button id="delete-btn" class="delete-button">
+  Видалити
+</button>
+
+<script>
+  const deleteBtn = document.querySelector('#delete-btn');
+  const announcementId = <%= announcement.id %>;
+
+  deleteBtn.addEventListener('click', async () => {
+
+    const confirmed = confirm('Видалити оголошення?');
+
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      const response = await fetch(`/announcements/${announcementId}`, {
+        method: 'DELETE'
+      });
+
+      if (response.ok) {
+        window.location.href = '/';
+      } else {
+        alert('Помилка видалення');
+      }
+
+    } catch (error) {
+      alert('Помилка сервера');
+    }
+  });
+</script>
+    </div>
+  </div>
+</body>
+</html>
